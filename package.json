@@ -1,0 +1,9 @@
+{
+  "name": "session-panel",
+  "private": true,
+  "type": "module",
+  "license": "MIT AND Apache-2.0",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

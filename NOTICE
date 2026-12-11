@@ -1,0 +1,87 @@
+session-panel
+Copyright (c) 2026 session-panel contributors
+New code is released under the MIT License (see LICENSE).
+
+------------------------------------------------------------------------------
+Herdr (Apache License 2.0)
+
+This product includes code from Herdr (https://github.com/herdrdev/herdr-app),
+licensed under the Apache License 2.0 (see LICENSE-APACHE):
+
+  - the "sheet-tabs" mod, version 0.1.21, commit 97a21d5
+    (defaults/mods/sheet-tabs), copied as mods/session-panel-tabs;
+  - the "tabs" mod, version 0.1.21, commit 97a21d5 (defaults/mods/tabs),
+    copied as mods/session-panel-tabs-classic;
+  - the "main" layout, version 0.1.21, commit 97a21d5
+    (defaults/layouts/main.json), copied as layouts/session-panel.json;
+  - an earlier "main" layout (the one with the tabs, workspace-chrome and
+    workspace-status mods), as changed by folders-status
+    (layouts/folders-status.json there), copied as
+    layouts/session-panel-folders.json.
+
+Changes made to these files:
+
+  mods/session-panel-tabs/main.js
+  mods/session-panel-tabs-classic/main.js
+    - asset paths (and, in session-panel-tabs, the self-opening overlay
+      name) point to the new mod, as Herdr's mod.clone does;
+    - a [Sessions] button after Files and Changes that selects the "sessions"
+      child of the "panel-body" stack;
+    - the per-space panel memory leaves Sessions alone: while it is shown,
+      it stays open across spaces;
+    - the side panel is resized when switching between Sessions and the
+      other panels, and both widths are remembered (panel-width.js).
+    Each change is marked with a "session-panel:" comment.
+
+  mods/session-panel-tabs/mod.json
+  mods/session-panel-tabs-classic/mod.json
+    - the titles are "Tabs + Sessions" and "Tabs + Sessions (classic)".
+
+  mods/session-panel-tabs/sidebar.js
+    - unchanged, apart from a header comment naming its origin.
+
+  mods/session-panel-tabs/foot-left.svg, foot-right.svg
+  mods/session-panel-tabs-classic/win-close.svg, win-max.svg, win-min.svg,
+  win-restore.svg
+    - unchanged. (preview.svg of sheet-tabs is not included.)
+
+  layouts/session-panel.json (from Herdr's main layout)
+  layouts/session-panel-folders.json (from the folders-status layout)
+    - the "tabs" block uses session-panel-tabs (session-panel-tabs-classic
+      in the folders layout) instead of sheet-tabs (tabs);
+    - the "panel-body" stack has a third block, "sessions" (the
+      session-panel mod);
+    - the "panel" column's minimum width is 180 instead of 280, so that the
+      narrow Sessions list fits.
+
+------------------------------------------------------------------------------
+folders-status (MIT License and Apache License 2.0)
+
+layouts/session-panel-folders.json is a copy of the folders-status project's
+layouts/folders-status.json, which is itself a changed copy of Herdr's main
+layout (Apache-2.0). It refers to the folders-status mod, which is a separate
+mod and is not included here.
+
+------------------------------------------------------------------------------
+Files and licenses
+
+  File                                    License
+  --------------------------------------  ------------------------------------
+  mods/session-panel-tabs/main.js,        Apache-2.0 (Herdr), changed; the
+  mods/session-panel-tabs-classic/main.js changes are MIT
+  mods/session-panel-tabs/sidebar.js      Apache-2.0 (Herdr)
+  mods/session-panel-tabs*/mod.json       Apache-2.0 (Herdr), changed
+  mods/session-panel-tabs/foot-*.svg,     Apache-2.0 (Herdr)
+  mods/session-panel-tabs-classic/
+  win-*.svg
+  mods/session-panel-tabs*/               MIT, new (the same file in both
+  panel-width.js, sessions.svg            mods)
+  layouts/*.json                          Apache-2.0 (Herdr), changed
+  test/layouts.test.js                    MIT, new
+  mods/session-panel/*, tools/*,          MIT, new
+  test/*.test.js, docs/*
+
+The tab rows and the layouts reuse icons and mods that ship with the Herdr app
+(for example mods/files/file.svg, mods/tabs/win-close.svg, mods/pane/close.svg
+and the sheet-side, pane and workspace-chrome mods) by referring to them at
+run time. They are not included here.

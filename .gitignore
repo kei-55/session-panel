@@ -1,0 +1,11 @@
+# Development notes (not for publication)
+CLAUDE.md
+dev/
+
+node_modules/
+*.log
+.env*
+
+# OS junk files
+.DS_Store
+Thumbs.db
