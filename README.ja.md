@@ -2,6 +2,8 @@
 
 [English](README.md) | 日本語
 
+> **このモッドの機能は [folders-status](https://github.com/kei-55/folders-status) に移りました。** Claude Code のセッションの一覧と AI の残りは、このサイドバー用モッドのオプションになっています。サイドバーの見出し（「Spaces」）を右クリックして、**Claude Code sessions** と **AI usage** をオンにしてください。表示される場所は左のサイドバーで、右パネルはありません。このリポジトリはアーカイブしました。読むことはできますが、今後の更新はありません。
+
 [Herdr](https://herdr.dev) アプリの右パネル用モッドです。動いている Claude Code のセッションを、Files・Changes の隣に、1行ずつ小さく並べます。
 
 - **Herdr に表示中のセッション**（ふつうの文字）: 行をクリックすると、その Space・タブ・端末に切り替わります。いま見ている端末の行には印が付きます。

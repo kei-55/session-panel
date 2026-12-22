@@ -2,6 +2,8 @@
 
 English | [日本語](README.ja.md)
 
+> **This mod has moved into [folders-status](https://github.com/kei-55/folders-status).** The Claude Code sessions and the AI usage are now options of that sidebar mod: right-click the sidebar's header ("Spaces") and turn on **Claude Code sessions** and **AI usage**. They show in the left sidebar; there is no right panel there. This repository is archived: it stays readable, but gets no more updates.
+
 A side-panel mod for [Herdr](https://herdr.dev): the running Claude Code sessions, one small row each, next to Files and Changes.
 
 - **Sessions Herdr shows** (normal text): click a row to go to its space, tab and terminal. The row of the terminal you are looking at is marked.
